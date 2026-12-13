@@ -1,0 +1,17 @@
+{
+  "_note": "Synthetic, fictional patients for development and tests. Not real people. Identifiers use the SYN- prefix.",
+  "patients": [
+    { "id": "SYN-000001", "givenName": "Ava", "familyName": "Okafor", "birthDate": "2019-04-12", "sex": "female", "postalCode": "60601", "phone": "555-0101", "formerFamilyNames": [] },
+    { "id": "SYN-000002", "givenName": "Aiden", "familyName": "Okafor", "birthDate": "2019-04-12", "sex": "male", "postalCode": "60601", "phone": "555-0101", "formerFamilyNames": [] },
+    { "id": "SYN-000003", "givenName": "Maria", "familyName": "Lopez-Reyes", "birthDate": "1984-09-03", "sex": "female", "postalCode": "60614", "phone": "555-0103", "formerFamilyNames": ["Lopez"] },
+    { "id": "SYN-000004", "givenName": "Jonathan", "familyName": "Whitfield", "birthDate": "1957-01-22", "sex": "male", "postalCode": "60540", "phone": "555-0104", "formerFamilyNames": [] },
+    { "id": "SYN-000005", "givenName": "Priya", "familyName": "Raman", "birthDate": "1991-11-30", "sex": "female", "postalCode": "60137", "phone": "555-0105", "formerFamilyNames": [] },
+    { "id": "SYN-000006", "givenName": "Samuel", "familyName": "Nguyen", "birthDate": "1972-06-15", "sex": "male", "postalCode": "60201", "phone": "555-0106", "formerFamilyNames": [] },
+    { "id": "SYN-000007", "givenName": "Grace", "familyName": "O'Brien", "birthDate": "1948-02-29", "sex": "female", "postalCode": "60302", "phone": "555-0107", "formerFamilyNames": ["Kelly"] },
+    { "id": "SYN-000008", "givenName": "Daniel", "familyName": "Kowalski", "birthDate": "2001-08-08", "sex": "male", "postalCode": "60616", "phone": "555-0108", "formerFamilyNames": [] },
+    { "id": "SYN-000009", "givenName": "Daniela", "familyName": "Kowalski", "birthDate": "2001-08-08", "sex": "female", "postalCode": "60616", "phone": "555-0108", "formerFamilyNames": [] },
+    { "id": "SYN-000010", "givenName": "Robert", "familyName": "Chen", "birthDate": "1965-12-01", "sex": "male", "postalCode": "60657", "phone": "555-0110", "formerFamilyNames": [] },
+    { "id": "SYN-000011", "givenName": "Fatima", "familyName": "Haddad", "birthDate": "1998-03-17", "sex": "female", "postalCode": "60625", "phone": "555-0111", "formerFamilyNames": [] },
+    { "id": "SYN-000012", "givenName": "Thomas", "familyName": "Mbeki", "birthDate": "1980-07-04", "sex": "male", "postalCode": "60426", "phone": "555-0112", "formerFamilyNames": [] }
+  ]
+}
