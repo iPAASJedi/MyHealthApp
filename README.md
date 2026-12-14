@@ -56,6 +56,8 @@ Discovery: https://agenticjedi1.atlassian.net/wiki/external/ODM1Zjg4OGFlZWJjNDAx
 ADRs: https://agenticjedi1.atlassian.net/wiki/external/NDQxODk0OGRhZWJmNDRlNGE3NDAzMDM3MWQ2NjhiNjc
        https://agenticjedi1.atlassian.net/wiki/external/NzM0NWU5ZDM0NGQ1NDcwZWI2ZmU1Mzk1YWUyNjEzN2I
 
+Delivery report for Use case: https://agenticjedi1.atlassian.net/wiki/external/ZjNhMDIwZGVmNGY5NGU5MTg2YTNkYjNiZjIwYmI5NzM
+
 Backlog in MYHLTH:
 
 | Key | Item | Risk tier (from labels) |
