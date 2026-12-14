@@ -54,7 +54,11 @@ protectedPaths:
   - ".agenticrig/**"
   - "agenticrig.config.yaml"
   - ".claude/settings*.json"
-  - "data/synthetic-patients.json"   # seed data changes go through a person
+
+# Agents read the seed data (discovery, tests, golden set) but never change it: seed data changes go through a person.
+guardrails:
+  additionalReadOnlyPaths:
+    - "data/synthetic-patients.json"
 
 sensors:
   spec-present:   { type: builtin, name: file-exists, path: "specs/{issue}.md" }
