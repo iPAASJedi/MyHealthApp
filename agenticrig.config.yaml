@@ -131,6 +131,13 @@ stages:
     skipForTiers: [low]
     maxTurns: 10
 
+# Living documentation: the harness (never an agent) keeps these Confluence pages in step with the pipeline,
+# and links each one to its Jira issue. Space: https://agenticjedi1.atlassian.net/wiki/spaces/MyHealthAp
+confluence:
+  enabled: true
+  spaceKey: MyHealthAp
+  parentPageId: "688304"   # the space home page; epic pages (and story pages without an epic) go under it
+
 packs:
   - packs/core
   - packs/hls
