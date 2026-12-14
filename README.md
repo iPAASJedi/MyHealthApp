@@ -45,6 +45,13 @@ npx tsx src/cli.ts run MYHLTH-5 --repo ../MyHealthApp     # continues after appr
 
 A dry run (`--dry-run --yes`) rehearses the flow offline but writes placeholder files into this repo; run it on a scratch copy, or clean up afterwards with `git stash -u`.
 
+MYHLTH-5 User Story and Design
+Requirements: https://agenticjedi1.atlassian.net/wiki/external/NzI5MDA1NmQ4OGM5NDdiYTlmMGYyOWQ2YzA0ZjU3NDc
+Solution: https://agenticjedi1.atlassian.net/wiki/external/ODI4ZDVmMmJmYTI1NDVjNGI3MTVlNDQ2YmE1MDczODE
+Discovery: https://agenticjedi1.atlassian.net/wiki/external/ODM1Zjg4OGFlZWJjNDAxMGE1MzUzZWViNjZmZjYxNDM
+ADRs: https://agenticjedi1.atlassian.net/wiki/external/NDQxODk0OGRhZWJmNDRlNGE3NDAzMDM3MWQ2NjhiNjc
+    : https://agenticjedi1.atlassian.net/wiki/external/NzM0NWU5ZDM0NGQ1NDcwZWI2ZmU1Mzk1YWUyNjEzN2I
+
 Backlog in MYHLTH:
 
 | Key | Item | Risk tier (from labels) |
