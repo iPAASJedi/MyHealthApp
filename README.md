@@ -71,6 +71,7 @@ Backlog in MYHLTH:
 | MYHLTH-8 | Return discharge instructions for a patient's latest visit | medium |
 | MYHLTH-3 | Epic: Virtual Care Center | |
 | MYHLTH-9 | Request a video visit slot | medium |
+| MYHLTH-10 | Epic: Agent-native web interface: describe, connect, identify and permit | high (`security`, `consent`, `phi`) |
 
 [`agenticrig.config.yaml`](agenticrig.config.yaml) sets this repository's rules: Jira project `MYHLTH`, pull requests to `iPAASJedi/MyHealthApp`, the healthcare pack (PHI sensor) switched on, and stories labelled `patient-safety`, `phi`, `consent` or `security` treated as high risk. [`CLAUDE.md`](CLAUDE.md) holds the coding conventions every agent loads.
 
