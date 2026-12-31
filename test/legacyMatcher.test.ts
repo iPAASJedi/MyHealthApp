@@ -25,8 +25,43 @@ test("no match when nothing lines up", () => {
 
 // Characterisation of current behaviour (see legacy/registration_match.sql). These document the
 // legacy rules as they are; a spec that changes matching must change these tests on purpose.
-test("legacy: a former family name is not recognised", () => {
-  assert.equal(m.findMatch({ givenName: "Maria", familyName: "Lopez", birthDate: "1984-09-03", postalCode: "60699" }, patients), null);
+// MYHLTH-6 AC4/AC5: changed on purpose. This test used to assert null ("a former family name is not recognised").
+test("AC5: legacy: a former family name is now recognised (R3) and returns SYN-000003", () => {
+  const r = m.findMatch({ givenName: "Maria", familyName: "Lopez", birthDate: "1984-09-03", postalCode: "60699" }, patients);
+  assert.equal(r?.patient.id, "SYN-000003");
+  assert.equal(r?.rule, "R3_FORMER_NAME_DOB_GIVEN");
+});
+
+test("AC4: R3 ignores case and padding on given and former family name", () => {
+  const r = m.findMatch({ givenName: "  maria ", familyName: " LOPEZ ", birthDate: "1984-09-03", postalCode: "60699" }, patients);
+  assert.equal(r?.patient.id, "SYN-000003");
+  assert.equal(r?.rule, "R3_FORMER_NAME_DOB_GIVEN");
+});
+
+test("AC4: R3 needs the same birth date (one day either side is null)", () => {
+  for (const birthDate of ["1984-09-02", "1984-09-04"]) {
+    assert.equal(m.findMatch({ givenName: "Maria", familyName: "Lopez", birthDate, postalCode: "60699" }, patients), null, birthDate);
+  }
+});
+
+test("AC4: R3 needs the whole given name, not the initial (Mario is null)", () => {
+  assert.equal(m.findMatch({ givenName: "Mario", familyName: "Lopez", birthDate: "1984-09-03", postalCode: "60699" }, patients), null);
+});
+
+test("AC4: R3 needs a unique qualifier; two patients with the same former name, given name and birth date give null", () => {
+  const twin = { ...patients.find((p) => p.id === "SYN-000003")!, id: "TEST-000401" };
+  assert.equal(m.findMatch({ givenName: "Maria", familyName: "Lopez", birthDate: "1984-09-03", postalCode: "60699" }, [...patients, twin]), null);
+  assert.equal(m.findMatch({ givenName: "Maria", familyName: "Lopez", birthDate: "1984-09-03", postalCode: "60699" }, [twin, ...patients]), null);
+});
+
+test("AC4: R1 and R2 still win over R3 (current name keeps rule R1)", () => {
+  const r = m.findMatch({ givenName: "Maria", familyName: "Lopez-Reyes", birthDate: "1984-09-03", postalCode: "60699" }, patients);
+  assert.equal(r?.patient.id, "SYN-000003");
+  assert.equal(r?.rule, "R1_NAME_DOB_INITIAL");
+});
+
+test("AC4: a patient with no former names gets no R3 hit (Samuel Lopez is null)", () => {
+  assert.equal(m.findMatch({ givenName: "Samuel", familyName: "Lopez", birthDate: "1972-06-15", postalCode: "99999" }, patients), null);
 });
 
 test("legacy: same-initial twins born the same day resolve to the first record", () => {

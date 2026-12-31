@@ -26,8 +26,11 @@ test("parity: G3 unknown person is null", () => {
   assert.equal(find({ givenName: "Zed", familyName: "Nobody", birthDate: "2000-01-01", postalCode: "99999" }), null);
 });
 
-test("parity: G4 former family name is not recognised", () => {
-  assert.equal(find({ givenName: "Maria", familyName: "Lopez", birthDate: "1984-09-03", postalCode: "60699" }), null);
+// MYHLTH-6 AC5: changed on purpose. G4 used to assert null (a former family name was not recognised).
+test("AC5: parity: G4 former family name Lopez is now recognised: SYN-000003 by R3", () => {
+  const r = find({ givenName: "Maria", familyName: "Lopez", birthDate: "1984-09-03", postalCode: "60699" });
+  assert.equal(r?.patient.id, "SYN-000003");
+  assert.equal(r?.rule, "R3_FORMER_NAME_DOB_GIVEN");
 });
 
 test("parity: G5 Daniela Kowalski resolves to Daniel (SYN-000008)", () => {
